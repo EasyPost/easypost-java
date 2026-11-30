@@ -20,6 +20,12 @@ public class TrackerCollection extends PaginatedCollection<Tracker> {
     @Setter
     private String carrier;
 
+    @Setter
+    private String startDatetime;
+
+    @Setter
+    private String endDatetime;
+
     @Override
     protected final Map<String, Object> buildNextPageParameters(List<Tracker> trackers, Integer pageSize)
             throws EndOfPaginationError {
@@ -41,6 +47,13 @@ public class TrackerCollection extends PaginatedCollection<Tracker> {
         }
         if (carrier != null) {
             parameters.put("carrier", carrier);
+        }
+
+        if (startDatetime != null) {
+            parameters.put("start_datetime", startDatetime);
+        }
+        if (endDatetime != null) {
+            parameters.put("end_datetime", endDatetime);
         }
 
         return parameters;

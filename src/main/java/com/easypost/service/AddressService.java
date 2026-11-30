@@ -7,6 +7,7 @@ import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Address;
 import com.easypost.model.AddressCollection;
 import com.easypost.model.AddressVerifyResponse;
+import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.HashMap;
@@ -77,7 +78,12 @@ public class AddressService {
     public AddressCollection all(final Map<String, Object> params) throws EasyPostException {
         String endpoint = "addresses";
 
-        return Requestor.request(RequestMethod.GET, endpoint, params, AddressCollection.class, client);
+        AddressCollection collection =
+                Requestor.request(RequestMethod.GET, endpoint, params, AddressCollection.class, client);
+        collection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        collection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
+
+        return collection;
     }
 
     /**

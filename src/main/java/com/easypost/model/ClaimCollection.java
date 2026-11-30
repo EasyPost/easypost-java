@@ -17,6 +17,12 @@ public final class ClaimCollection extends PaginatedCollection<Claim> {
     @Setter
     private String status;
 
+    @Setter
+    private String startDatetime;
+
+    @Setter
+    private String endDatetime;
+
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Claim> claims, Integer pageSize)
             throws EndOfPaginationError {
@@ -29,6 +35,13 @@ public final class ClaimCollection extends PaginatedCollection<Claim> {
 
         if (pageSize != null) {
             parameters.put("page_size", pageSize);
+        }
+
+        if (startDatetime != null) {
+            parameters.put("start_datetime", startDatetime);
+        }
+        if (endDatetime != null) {
+            parameters.put("end_datetime", endDatetime);
         }
 
         return parameters;

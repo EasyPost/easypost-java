@@ -4,7 +4,7 @@
 
 - Fixes `claim.getNextPage` sending the `status` filter as `type` and dropping `status`
 - Fixes `report.all` sending `type` as a query parameter and failing on an immutable params map
-- Fixes `report.getNextPage` dropping the `start_datetime` and `end_datetime` filters of the original `all` call
+- Fixes `getNextPage` (addresses, claims, events, insurances, pickups, referral customers, refunds, reports, scan forms, shipments and trackers) and `getNextPageOfChildren` dropping the `start_datetime` and `end_datetime` filters of the original `all` call
 
 ## v8.11.0 (2026-11-09)
 

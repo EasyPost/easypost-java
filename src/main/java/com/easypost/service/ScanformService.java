@@ -6,6 +6,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.ScanFormCollection;
 import com.easypost.model.ScanForm;
+import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.Map;
@@ -59,7 +60,12 @@ public class ScanformService {
     public ScanFormCollection all(final Map<String, Object> params) throws EasyPostException {
         String endpoint = "scan_forms";
 
-        return Requestor.request(RequestMethod.GET, endpoint, params, ScanFormCollection.class, client);
+        ScanFormCollection collection =
+                Requestor.request(RequestMethod.GET, endpoint, params, ScanFormCollection.class, client);
+        collection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        collection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
+
+        return collection;
     }
 
     /**

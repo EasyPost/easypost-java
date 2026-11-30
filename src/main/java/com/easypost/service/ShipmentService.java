@@ -82,6 +82,8 @@ public class ShipmentService {
 
         shipmentCollection.setPurchased(InternalUtilities.getOrDefault(params, "purchased", null));
         shipmentCollection.setIncludeChildren(InternalUtilities.getOrDefault(params, "include_children", null));
+        shipmentCollection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        shipmentCollection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
 
         return shipmentCollection;
     }

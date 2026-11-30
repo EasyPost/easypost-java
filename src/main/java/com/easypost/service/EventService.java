@@ -8,6 +8,7 @@ import com.easypost.model.EventCollection;
 import com.easypost.model.Event;
 import com.easypost.model.Payload;
 import com.easypost.model.PayloadCollection;
+import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.List;
@@ -49,7 +50,12 @@ public class EventService {
     public EventCollection all(final Map<String, Object> params) throws EasyPostException {
         String endpoint = "events";
 
-        return Requestor.request(RequestMethod.GET, endpoint, params, EventCollection.class, client);
+        EventCollection collection =
+                Requestor.request(RequestMethod.GET, endpoint, params, EventCollection.class, client);
+        collection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        collection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
+
+        return collection;
     }
 
     /**

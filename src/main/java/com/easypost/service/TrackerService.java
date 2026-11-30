@@ -69,6 +69,8 @@ public class TrackerService {
         // we store the params in the collection so that we can use them to get the next page
         trackerCollection.setTrackingCode(InternalUtilities.getOrDefault(params, "tracking_code", null));
         trackerCollection.setCarrier(InternalUtilities.getOrDefault(params, "carrier", null));
+        trackerCollection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        trackerCollection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
 
         return trackerCollection;
     }

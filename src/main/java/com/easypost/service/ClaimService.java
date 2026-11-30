@@ -9,6 +9,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Claim;
 import com.easypost.model.ClaimCollection;
+import com.easypost.utils.InternalUtilities;
 
 import lombok.SneakyThrows;
 
@@ -66,6 +67,8 @@ public class ClaimService {
             Requestor.request(RequestMethod.GET, endpoint, params, ClaimCollection.class, client);
         claimCollection.setType(type);
         claimCollection.setStatus(status);
+        claimCollection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        claimCollection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
 
         return claimCollection;
     }

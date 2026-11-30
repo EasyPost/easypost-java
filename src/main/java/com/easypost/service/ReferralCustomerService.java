@@ -8,6 +8,7 @@ import com.easypost.model.ReferralCustomerCollection;
 import com.easypost.model.PaymentMethod;
 import com.easypost.model.PaymentMethodObject;
 import com.easypost.model.ReferralCustomer;
+import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.HashMap;
@@ -74,8 +75,12 @@ public class ReferralCustomerService {
     public ReferralCustomerCollection all(final Map<String, Object> params) throws EasyPostException {
         String endpoint = "referral_customers";
 
-        return Requestor.request(RequestMethod.GET, endpoint, params, ReferralCustomerCollection.class,
-                client);
+        ReferralCustomerCollection collection =
+                Requestor.request(RequestMethod.GET, endpoint, params, ReferralCustomerCollection.class, client);
+        collection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        collection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
+
+        return collection;
     }
 
     /**
