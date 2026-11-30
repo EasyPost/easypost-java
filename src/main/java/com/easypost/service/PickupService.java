@@ -7,6 +7,7 @@ import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.PickupCollection;
 import com.easypost.model.Pickup;
 import com.easypost.model.PickupRate;
+import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.HashMap;
@@ -35,7 +36,12 @@ public class PickupService {
     public PickupCollection all(final Map<String, Object> params) throws EasyPostException {
         String endpoint = "pickups";
 
-        return Requestor.request(RequestMethod.GET, endpoint, params, PickupCollection.class, client);
+        PickupCollection collection =
+                Requestor.request(RequestMethod.GET, endpoint, params, PickupCollection.class, client);
+        collection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        collection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
+
+        return collection;
     }
 
     /**

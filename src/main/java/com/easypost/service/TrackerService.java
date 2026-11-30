@@ -10,6 +10,7 @@ import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -68,7 +69,13 @@ public class TrackerService {
                 Requestor.request(RequestMethod.GET, endpoint, params, TrackerCollection.class, client);
         // we store the params in the collection so that we can use them to get the next page
         trackerCollection.setTrackingCode(InternalUtilities.getOrDefault(params, "tracking_code", null));
+        Object trackingCodes = params.get("tracking_codes");
+        if (trackingCodes instanceof List) {
+            trackerCollection.setTrackingCodes((List<String>) trackingCodes);
+        }
         trackerCollection.setCarrier(InternalUtilities.getOrDefault(params, "carrier", null));
+        trackerCollection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        trackerCollection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
 
         return trackerCollection;
     }

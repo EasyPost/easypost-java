@@ -5,10 +5,17 @@ import java.util.Map;
 
 import com.easypost.exception.General.EndOfPaginationError;
 import lombok.Getter;
+import lombok.Setter;
 
 @Getter
 public final class EventCollection extends PaginatedCollection<Event> {
     private List<Event> events;
+
+    @Setter
+    private Object startDatetime;
+
+    @Setter
+    private Object endDatetime;
 
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Event> events, Integer pageSize)
@@ -20,6 +27,13 @@ public final class EventCollection extends PaginatedCollection<Event> {
 
         if (pageSize != null) {
             parameters.put("page_size", pageSize);
+        }
+
+        if (startDatetime != null) {
+            parameters.put("start_datetime", startDatetime);
+        }
+        if (endDatetime != null) {
+            parameters.put("end_datetime", endDatetime);
         }
 
         return parameters;

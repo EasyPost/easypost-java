@@ -17,6 +17,12 @@ public class ShipmentCollection extends PaginatedCollection<Shipment> {
     @Setter
     private Boolean includeChildren;
 
+    @Setter
+    private Object startDatetime;
+
+    @Setter
+    private Object endDatetime;
+
     @Override
     protected final Map<String, Object> buildNextPageParameters(List<Shipment> shipments, Integer pageSize)
             throws EndOfPaginationError {
@@ -35,6 +41,13 @@ public class ShipmentCollection extends PaginatedCollection<Shipment> {
         }
         if (includeChildren != null) {
             parameters.put("include_children", includeChildren);
+        }
+
+        if (startDatetime != null) {
+            parameters.put("start_datetime", startDatetime);
+        }
+        if (endDatetime != null) {
+            parameters.put("end_datetime", endDatetime);
         }
 
         return parameters;

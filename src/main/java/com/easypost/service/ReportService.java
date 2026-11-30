@@ -87,11 +87,12 @@ public class ReportService {
      */
     public ReportCollection all(final Map<String, Object> params) throws EasyPostException {
         String type = (String) params.get("type");
-        params.remove(type);
+        Map<String, Object> requestParams = new HashMap<>(params);
+        requestParams.remove("type");
         String endpoint = reportURL(type);
 
         ReportCollection collection =
-                Requestor.request(RequestMethod.GET, endpoint, params, ReportCollection.class, client);
+                Requestor.request(RequestMethod.GET, endpoint, requestParams, ReportCollection.class, client);
         // we store the type of reports in this collection, for use in pagination
         collection.setType(type);
         return collection;

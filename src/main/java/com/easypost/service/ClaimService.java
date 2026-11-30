@@ -9,6 +9,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Claim;
 import com.easypost.model.ClaimCollection;
+import com.easypost.utils.InternalUtilities;
 
 import lombok.SneakyThrows;
 
@@ -60,14 +61,14 @@ public class ClaimService {
     public ClaimCollection all(final Map<String, Object> params) throws EasyPostException {
         String type = (String) params.get("type");
         String status = (String) params.get("status");
-        params.remove(type);
-        params.remove(status);
         String endpoint = "claims";
 
         ClaimCollection claimCollection = 
             Requestor.request(RequestMethod.GET, endpoint, params, ClaimCollection.class, client);
         claimCollection.setType(type);
-        claimCollection.setType(status);
+        claimCollection.setStatus(status);
+        claimCollection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
+        claimCollection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
 
         return claimCollection;
     }
