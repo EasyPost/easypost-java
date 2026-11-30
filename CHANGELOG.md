@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Next Release
+## v8.11.1 (2026-11-30)
 
 - Fixes `claim.getNextPage` sending the `status` filter as `type` and dropping `status`
 - Fixes `report.all` sending `type` as a query parameter and failing on an immutable params map
