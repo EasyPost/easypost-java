@@ -13,6 +13,8 @@ public final class ClaimCollection extends PaginatedCollection<Claim> {
 
     @Setter
     private String type;
+
+    @Setter
     private String status;
 
     @Override

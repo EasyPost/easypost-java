@@ -60,14 +60,12 @@ public class ClaimService {
     public ClaimCollection all(final Map<String, Object> params) throws EasyPostException {
         String type = (String) params.get("type");
         String status = (String) params.get("status");
-        params.remove(type);
-        params.remove(status);
         String endpoint = "claims";
 
         ClaimCollection claimCollection = 
             Requestor.request(RequestMethod.GET, endpoint, params, ClaimCollection.class, client);
         claimCollection.setType(type);
-        claimCollection.setType(status);
+        claimCollection.setStatus(status);
 
         return claimCollection;
     }

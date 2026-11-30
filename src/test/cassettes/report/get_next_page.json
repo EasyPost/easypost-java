@@ -12,7 +12,7 @@
           "REDACTED"
         ]
       },
-      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35\u0026%74%79%70%65\u003d%73%68%69%70%6D%65%6E%74"
+      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35"
     },
     "response": {
       "body": "{\n  \"reports\": [\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2024-08-16T15:58:06Z\",\n      \"created_at\": \"2024-08-16T15:58:06Z\",\n      \"id\": \"shprep_d29f8fb2230d48b6b949d3ef01956632\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2024-08-16T15:58:06Z\",\n      \"created_at\": \"2024-08-16T15:58:05Z\",\n      \"id\": \"shprep_904c9b5f954b4dd887cc3a5554a42560\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-12-27T19:39:08Z\",\n      \"created_at\": \"2023-12-27T19:39:07Z\",\n      \"id\": \"shprep_789367e2ee404ba39eb7b84b1437b25e\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-12-27T19:39:07Z\",\n      \"created_at\": \"2023-12-27T19:39:07Z\",\n      \"id\": \"shprep_d9b2d5f15d9942fcb91b848e9a2f3e1a\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-12-27T19:39:06Z\",\n      \"created_at\": \"2023-12-27T19:39:06Z\",\n      \"id\": \"shprep_8fec829b910a4a22b1366ad8af28e420\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    }\n  ],\n  \"has_more\": true\n}",
@@ -81,7 +81,7 @@
         "code": 200,
         "message": "OK"
       },
-      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35\u0026%74%79%70%65\u003d%73%68%69%70%6D%65%6E%74"
+      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35"
     },
     "duration": 243
   },
@@ -98,7 +98,7 @@
           "REDACTED"
         ]
       },
-      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35\u0026%74%79%70%65\u003d%73%68%69%70%6D%65%6E%74\u0026%62%65%66%6F%72%65%5F%69%64\u003d%73%68%70%72%65%70%5F%38%66%65%63%38%32%39%62%39%31%30%61%34%61%32%32%62%31%33%36%36%61%64%38%61%66%32%38%65%34%32%30"
+      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35\u0026%62%65%66%6F%72%65%5F%69%64\u003d%73%68%70%72%65%70%5F%38%66%65%63%38%32%39%62%39%31%30%61%34%61%32%32%62%31%33%36%36%61%64%38%61%66%32%38%65%34%32%30"
     },
     "response": {
       "body": "{\n  \"reports\": [\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-12-27T19:39:06Z\",\n      \"created_at\": \"2023-12-27T19:39:05Z\",\n      \"id\": \"shprep_23260a93c0464541bf87511100a27acf\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-06-07T17:51:05Z\",\n      \"created_at\": \"2023-06-07T17:51:05Z\",\n      \"id\": \"shprep_480eaef3080a4e6b834f0081f46e79f2\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-06-07T17:51:05Z\",\n      \"created_at\": \"2023-06-07T17:51:05Z\",\n      \"id\": \"shprep_bea39cf7d21b48829290104d5f058696\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-06-07T17:51:04Z\",\n      \"created_at\": \"2023-06-07T17:51:04Z\",\n      \"id\": \"shprep_098c647ce9684fe2a90711c7cedbd808\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    },\n    {\n      \"end_date\": \"2022-05-04\",\n      \"mode\": \"test\",\n      \"include_children\": false,\n      \"updated_at\": \"2023-06-07T17:51:04Z\",\n      \"created_at\": \"2023-06-07T17:51:04Z\",\n      \"id\": \"shprep_aea0ec64945e4f289936ec0effaed8b7\",\n      \"url_expires_at\": null,\n      \"url\": null,\n      \"object\": \"ShipmentReport\",\n      \"start_date\": \"2022-05-04\",\n      \"status\": \"empty\"\n    }\n  ],\n  \"has_more\": true\n}",
@@ -167,7 +167,7 @@
         "code": 200,
         "message": "OK"
       },
-      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35\u0026%74%79%70%65\u003d%73%68%69%70%6D%65%6E%74\u0026%62%65%66%6F%72%65%5F%69%64\u003d%73%68%70%72%65%70%5F%38%66%65%63%38%32%39%62%39%31%30%61%34%61%32%32%62%31%33%36%36%61%64%38%61%66%32%38%65%34%32%30"
+      "uri": "https://api.easypost.com/v2/reports/shipment?%70%61%67%65%5F%73%69%7A%65\u003d%35\u0026%62%65%66%6F%72%65%5F%69%64\u003d%73%68%70%72%65%70%5F%38%66%65%63%38%32%39%62%39%31%30%61%34%61%32%32%62%31%33%36%36%61%64%38%61%66%32%38%65%34%32%30"
     },
     "duration": 290
   }
