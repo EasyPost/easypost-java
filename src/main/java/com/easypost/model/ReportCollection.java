@@ -14,12 +14,6 @@ public final class ReportCollection extends PaginatedCollection<Report> {
     @Setter
     private String type;
 
-    @Setter
-    private String startDatetime;
-
-    @Setter
-    private String endDatetime;
-
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Report> reports, Integer pageSize)
             throws EndOfPaginationError {
@@ -31,13 +25,6 @@ public final class ReportCollection extends PaginatedCollection<Report> {
 
         if (pageSize != null) {
             parameters.put("page_size", pageSize);
-        }
-
-        if (startDatetime != null) {
-            parameters.put("start_datetime", startDatetime);
-        }
-        if (endDatetime != null) {
-            parameters.put("end_datetime", endDatetime);
         }
 
         return parameters;

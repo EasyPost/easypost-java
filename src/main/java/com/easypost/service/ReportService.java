@@ -9,7 +9,6 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.ReportCollection;
 import com.easypost.model.Report;
-import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.net.URLEncoder;
@@ -96,8 +95,6 @@ public class ReportService {
                 Requestor.request(RequestMethod.GET, endpoint, requestParams, ReportCollection.class, client);
         // we store the type of reports in this collection, for use in pagination
         collection.setType(type);
-        collection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
-        collection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
         return collection;
 
     }

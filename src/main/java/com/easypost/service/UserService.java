@@ -7,7 +7,6 @@ import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Brand;
 import com.easypost.model.ChildUserCollection;
 import com.easypost.model.User;
-import com.easypost.utils.InternalUtilities;
 
 import lombok.SneakyThrows;
 
@@ -124,12 +123,7 @@ public class UserService {
     public ChildUserCollection allChildren(final Map<String, Object> params) throws EasyPostException {
         String endpoint = "users/children";
         
-        ChildUserCollection collection =
-                Requestor.request(RequestMethod.GET, endpoint, params, ChildUserCollection.class, client);
-        collection.setStartDatetime(InternalUtilities.getOrDefault(params, "start_datetime", null));
-        collection.setEndDatetime(InternalUtilities.getOrDefault(params, "end_datetime", null));
-
-        return collection;
+        return Requestor.request(RequestMethod.GET, endpoint, params, ChildUserCollection.class, client);
     }
 
     /**
