@@ -18,10 +18,10 @@ public class ShipmentCollection extends PaginatedCollection<Shipment> {
     private Boolean includeChildren;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected final Map<String, Object> buildNextPageParameters(List<Shipment> shipments, Integer pageSize)

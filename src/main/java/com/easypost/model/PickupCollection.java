@@ -12,10 +12,10 @@ public final class PickupCollection extends PaginatedCollection<Pickup> {
     private List<Pickup> pickups;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Pickup> pickups, Integer pageSize)

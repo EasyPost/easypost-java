@@ -18,10 +18,10 @@ public final class ClaimCollection extends PaginatedCollection<Claim> {
     private String status;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Claim> claims, Integer pageSize)

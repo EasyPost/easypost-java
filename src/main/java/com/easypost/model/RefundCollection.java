@@ -12,10 +12,10 @@ public final class RefundCollection extends PaginatedCollection<Refund> {
     private List<Refund> refunds;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Refund> refunds, Integer pageSize)

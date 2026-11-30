@@ -21,10 +21,10 @@ public class TrackerCollection extends PaginatedCollection<Tracker> {
     private String carrier;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected final Map<String, Object> buildNextPageParameters(List<Tracker> trackers, Integer pageSize)

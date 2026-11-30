@@ -12,10 +12,10 @@ public final class EventCollection extends PaginatedCollection<Event> {
     private List<Event> events;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Event> events, Integer pageSize)

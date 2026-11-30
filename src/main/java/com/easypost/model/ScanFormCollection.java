@@ -12,10 +12,10 @@ public final class ScanFormCollection extends PaginatedCollection<ScanForm> {
     private List<ScanForm> scanForms;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected Map<String, Object> buildNextPageParameters(List<ScanForm> scanForms, Integer pageSize)

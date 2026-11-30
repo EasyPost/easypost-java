@@ -12,10 +12,10 @@ public final class InsuranceCollection extends PaginatedCollection<Insurance> {
     private List<Insurance> insurances;
 
     @Setter
-    private String startDatetime;
+    private Object startDatetime;
 
     @Setter
-    private String endDatetime;
+    private Object endDatetime;
 
     @Override
     protected Map<String, Object> buildNextPageParameters(List<Insurance> insurances, Integer pageSize)
