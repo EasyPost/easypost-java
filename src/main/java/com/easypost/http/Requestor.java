@@ -20,11 +20,13 @@ import com.easypost.exception.API.ServiceUnavailableError;
 import com.easypost.exception.API.TimeoutError;
 import com.easypost.exception.API.UnauthorizedError;
 import com.easypost.exception.API.UnknownApiError;
+import com.easypost.exception.General.InvalidParameterError;
 import com.easypost.exception.General.MissingParameterError;
 import com.easypost.hooks.RequestHookResponses;
 import com.easypost.hooks.ResponseHookResponses;
 import com.easypost.model.EasyPostResource;
 import com.easypost.service.EasyPostClient;
+import com.easypost.utils.InternalUtilities;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import lombok.Generated;
@@ -482,6 +484,7 @@ public abstract class Requestor {
      * @throws PaymentError            when the request requires payment.
      * @throws NotFoundError           when the request endpoint is not found.
      * @throws MethodNotAllowedError   when the request method is not allowed.
+     * @throws InvalidParameterError   when the endpoint has an empty or dot path segment.
      * @throws MissingParameterError   when the request client doesn't have API key.
      * @throws TimeoutError            when the request times out.
      * @throws BadRequestError         when the request is bad.
@@ -501,7 +504,8 @@ public abstract class Requestor {
             throws GatewayTimeoutError, RateLimitError, BadRequestError, InvalidRequestError, NotFoundError,
             TimeoutError, EncodingError,
             UnauthorizedError, MethodNotAllowedError, InternalServerError, UnknownApiError, ServiceUnavailableError,
-            ForbiddenError, JsonError, HttpError, RedirectError, PaymentError, MissingParameterError {
+            ForbiddenError, JsonError, HttpError, RedirectError, PaymentError, InvalidParameterError,
+            MissingParameterError {
         String apiVersion = client.getApiVersion();
         return request(method, endpoint, params, clazz, client, apiVersion);
     }
@@ -526,6 +530,7 @@ public abstract class Requestor {
      * @throws PaymentError            when the request requires payment.
      * @throws NotFoundError           when the request endpoint is not found.
      * @throws MethodNotAllowedError   when the request method is not allowed.
+     * @throws InvalidParameterError   when the endpoint has an empty or dot path segment.
      * @throws MissingParameterError   when the request client doesn't have API key.
      * @throws TimeoutError            when the request times out.
      * @throws BadRequestError         when the request is bad.
@@ -545,9 +550,10 @@ public abstract class Requestor {
             throws EncodingError, JsonError, RedirectError, UnauthorizedError, ForbiddenError, PaymentError,
             NotFoundError, MethodNotAllowedError, TimeoutError, BadRequestError, InvalidRequestError, RateLimitError,
             InternalServerError, ServiceUnavailableError, GatewayTimeoutError, UnknownApiError, HttpError,
-            MissingParameterError {
+            InvalidParameterError, MissingParameterError {
         String originalDNSCacheTTL = null;
         boolean allowedToSetTTL = true;
+        InternalUtilities.checkPathSegments(endpoint);
         String url = client.getApiBase() + "/" + apiVersion + "/" + endpoint;
 
         try {

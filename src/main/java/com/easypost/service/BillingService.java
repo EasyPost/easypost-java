@@ -7,6 +7,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.PaymentMethod;
 import com.easypost.model.PaymentMethodObject;
+import com.easypost.utils.InternalUtilities;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +33,8 @@ public class BillingService {
     public void deletePaymentMethod(PaymentMethod.Priority priority) throws EasyPostException {
         PaymentMethodObject paymentMethodObject = getPaymentMethodByPriority(priority);
 
-        String endpoint = paymentMethodObject.getEndpoint() + "/" + paymentMethodObject.getId();
+        String endpoint = paymentMethodObject.getEndpoint() + "/"
+                + InternalUtilities.encodePathSegment(paymentMethodObject.getId());
 
         // will attempt to serialize empty JSON to a PaymentMethod.class, that's fine
         Requestor.request(RequestMethod.DELETE, endpoint, null, PaymentMethod.class, client);
@@ -61,7 +63,8 @@ public class BillingService {
         Map<String, Object> params = new HashMap<>();
         params.put("amount", amount);
 
-        String endpoint = paymentMethodObject.getEndpoint() + "/" + paymentMethodObject.getId() + "/charges";
+        String endpoint = paymentMethodObject.getEndpoint() + "/"
+                + InternalUtilities.encodePathSegment(paymentMethodObject.getId()) + "/charges";
 
         // will attempt to serialize empty JSON to a PaymentMethod.class, that's fine
         Requestor.request(RequestMethod.POST, endpoint, params, PaymentMethod.class, client);

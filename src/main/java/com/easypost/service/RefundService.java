@@ -53,7 +53,7 @@ public class RefundService {
      * @throws EasyPostException when the request fails.
      */
     public Refund retrieve(final String id) throws EasyPostException {
-        String endpoint = "refunds/" + id;
+        String endpoint = "refunds/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Refund.class, client);
     }

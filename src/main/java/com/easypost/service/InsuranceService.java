@@ -49,7 +49,7 @@ public class InsuranceService {
      * @throws EasyPostException when the request fails.
      */
     public Insurance retrieve(final String id) throws EasyPostException {
-        String endpoint = "insurances/" + id;
+        String endpoint = "insurances/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Insurance.class, client);
     }
@@ -80,7 +80,7 @@ public class InsuranceService {
      * @throws EasyPostException when the request fails.
      */
     public Insurance refund(final String id) throws EasyPostException {
-        String endpoint = String.format("insurances/%s/refund", id);
+        String endpoint = String.format("insurances/%s/refund", InternalUtilities.encodePathSegment(id));
         
         return Requestor.request(RequestMethod.POST, endpoint, null, Insurance.class, client);
     }

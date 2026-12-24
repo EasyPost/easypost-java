@@ -46,7 +46,7 @@ public class ClaimService {
      * @throws EasyPostException when the request fails.
      */
     public Claim retrieve(final String id) throws EasyPostException {
-        String endpoint = "claims/" + id;
+        String endpoint = "claims/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Claim.class, client);
     }
@@ -81,7 +81,7 @@ public class ClaimService {
      * @throws EasyPostException when the request fails.
      */
     public Claim cancel(final String id) throws EasyPostException {
-        String endpoint = String.format("claims/%s/cancel", id);
+        String endpoint = String.format("claims/%s/cancel", InternalUtilities.encodePathSegment(id));
 
         return Requestor.request(RequestMethod.POST, endpoint, null, Claim.class, client);
     }

@@ -7,6 +7,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.ApiKey;
 import com.easypost.model.ApiKeys;
+import com.easypost.utils.InternalUtilities;
 
 import java.util.List;
 import java.util.Objects;
@@ -81,7 +82,7 @@ public class ApiKeyService {
      * @throws EasyPostException when the request fails.
      */
     public void delete(final String id) throws EasyPostException {
-        String endpoint = String.format("api_keys/%s", id);
+        String endpoint = String.format("api_keys/%s", InternalUtilities.encodePathSegment(id));
 
         Requestor.request(RequestMethod.DELETE, endpoint, null, ApiKey.class, client);
     }
@@ -94,7 +95,7 @@ public class ApiKeyService {
      * @throws EasyPostException when the request fails.
      */
     public ApiKey enable(final String id) throws EasyPostException {
-        String endpoint = String.format("api_keys/%s/enable", id);
+        String endpoint = String.format("api_keys/%s/enable", InternalUtilities.encodePathSegment(id));
 
         return Requestor.request(RequestMethod.POST, endpoint, null, ApiKey.class, client);
     }
@@ -107,7 +108,7 @@ public class ApiKeyService {
      * @throws EasyPostException when the request fails.
      */
     public ApiKey disable(final String id) throws EasyPostException {
-        String endpoint = String.format("api_keys/%s/disable", id);
+        String endpoint = String.format("api_keys/%s/disable", InternalUtilities.encodePathSegment(id));
 
         return Requestor.request(RequestMethod.POST, endpoint, null, ApiKey.class, client);
     }

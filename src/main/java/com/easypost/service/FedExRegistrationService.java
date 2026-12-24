@@ -9,6 +9,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.FedExAccountValidationResponse;
 import com.easypost.model.FedExRequestPinResponse;
+import com.easypost.utils.InternalUtilities;
 
 public class FedExRegistrationService {
     private final EasyPostClient client;
@@ -35,7 +36,8 @@ public class FedExRegistrationService {
     public FedExAccountValidationResponse registerAddress(final String fedexAccountNumber,
             final Map<String, Object> params) throws EasyPostException {
         Map<String, Object> wrappedParams = wrapAddressValidation(params);
-        String endpoint = String.format("fedex_registrations/%s/address", fedexAccountNumber);
+        String endpoint = String.format("fedex_registrations/%s/address",
+                InternalUtilities.encodePathSegment(fedexAccountNumber));
 
         return Requestor.request(RequestMethod.POST, endpoint, wrappedParams, FedExAccountValidationResponse.class,
                 client);
@@ -57,7 +59,8 @@ public class FedExRegistrationService {
         Map<String, Object> pinMethodMap = new HashMap<>();
         pinMethodMap.put("option", pinMethodOption);
         wrappedParams.put("pin_method", pinMethodMap);
-        String endpoint = String.format("fedex_registrations/%s/pin", fedexAccountNumber);
+        String endpoint = String.format("fedex_registrations/%s/pin",
+                InternalUtilities.encodePathSegment(fedexAccountNumber));
 
         return Requestor.request(RequestMethod.POST, endpoint, wrappedParams, FedExRequestPinResponse.class, client);
     }
@@ -73,7 +76,8 @@ public class FedExRegistrationService {
     public FedExAccountValidationResponse validatePin(final String fedexAccountNumber, final Map<String, Object> params)
             throws EasyPostException {
         Map<String, Object> wrappedParams = wrapPinValidation(params);
-        String endpoint = String.format("fedex_registrations/%s/pin/validate", fedexAccountNumber);
+        String endpoint = String.format("fedex_registrations/%s/pin/validate",
+                InternalUtilities.encodePathSegment(fedexAccountNumber));
 
         return Requestor.request(RequestMethod.POST, endpoint, wrappedParams, FedExAccountValidationResponse.class,
                 client);
@@ -91,7 +95,8 @@ public class FedExRegistrationService {
             final Map<String, Object> params)
             throws EasyPostException {
         Map<String, Object> wrappedParams = wrapInvoiceValidation(params);
-        String endpoint = String.format("fedex_registrations/%s/invoice", fedexAccountNumber);
+        String endpoint = String.format("fedex_registrations/%s/invoice",
+                InternalUtilities.encodePathSegment(fedexAccountNumber));
 
         return Requestor.request(RequestMethod.POST, endpoint, wrappedParams, FedExAccountValidationResponse.class,
                 client);

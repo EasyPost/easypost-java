@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Next Release
+
+- Encodes ids and other path parameters as single URL path segments and throws an `InvalidParameterError` for `null`, empty, `.` and `..` values, so an id containing `/` or `..` can no longer redirect a request to a different API resource
+- `Requestor.request` now declares `InvalidParameterError`, which it throws for a path with an empty, `.` or `..` segment
+
 ## v8.11.1 (2026-11-30)
 
 - Fixes `claim.getNextPage` sending the `status` filter as `type` and dropping `status`

@@ -5,6 +5,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.EndShipper;
 import com.easypost.model.EndShipperCollection;
+import com.easypost.utils.InternalUtilities;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,7 +47,7 @@ public class EndShipperService {
      * @throws EasyPostException when the request fails.
      */
     public EndShipper retrieve(final String id) throws EasyPostException {
-        String endpoint = "end_shippers/" + id;
+        String endpoint = "end_shippers/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, EndShipper.class, client);
     }
@@ -79,7 +80,7 @@ public class EndShipperService {
 
         wrappedParams.put("address", params);
 
-        String endpoint = "end_shippers/" + id;
+        String endpoint = "end_shippers/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.PUT, endpoint, wrappedParams, EndShipper.class, client);
     }
