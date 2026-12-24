@@ -6,6 +6,7 @@ import com.easypost.exception.General.MissingParameterError;
 import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.CarrierAccount;
+import com.easypost.utils.InternalUtilities;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -53,7 +54,7 @@ public class CarrierAccountService {
      * @throws EasyPostException when the request fails.
      */
     public CarrierAccount retrieve(final String id) throws EasyPostException {
-        String endpoint = "carrier_accounts/" + id;
+        String endpoint = "carrier_accounts/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, CarrierAccount.class, client);
     }
@@ -93,7 +94,7 @@ public class CarrierAccountService {
      * @throws EasyPostException when the request fails.
      */
     public CarrierAccount update(String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "carrier_accounts/" + id;
+        String endpoint = "carrier_accounts/" + InternalUtilities.encodePathSegment(id);
         Map<String, Object> wrappedParams = new HashMap<String, Object>();
         wrappedParams.put("carrier_account", params);
 
@@ -108,7 +109,7 @@ public class CarrierAccountService {
      * @throws EasyPostException when the request fails.
      */
     public void delete(String id) throws EasyPostException {
-        String endpoint = "carrier_accounts/" + id;
+        String endpoint = "carrier_accounts/" + InternalUtilities.encodePathSegment(id);
 
         Requestor.request(RequestMethod.DELETE, endpoint, null, CarrierAccount.class, client);
     }

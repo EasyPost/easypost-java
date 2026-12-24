@@ -7,6 +7,7 @@ import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Address;
 import com.easypost.model.AddressCollection;
 import com.easypost.model.AddressVerifyResponse;
+import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.HashMap;
@@ -62,7 +63,7 @@ public class AddressService {
      * @throws EasyPostException when the request fails.
      */
     public Address retrieve(final String id) throws EasyPostException {
-        String endpoint = "addresses/" + id;
+        String endpoint = "addresses/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Address.class, client);
     }
@@ -140,7 +141,7 @@ public class AddressService {
      * @throws EasyPostException when the request fails.
      */
     public Address verify(String id) throws EasyPostException {
-        String endpoint = "addresses/" + id + "/verify";
+        String endpoint = "addresses/" + InternalUtilities.encodePathSegment(id) + "/verify";
 
         AddressVerifyResponse response =
                 Requestor.request(RequestMethod.GET, endpoint, null, AddressVerifyResponse.class, client);

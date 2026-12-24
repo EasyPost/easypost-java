@@ -4,6 +4,7 @@ import com.easypost.exception.EasyPostException;
 import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Webhook;
+import com.easypost.utils.InternalUtilities;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -46,7 +47,7 @@ public class WebhookService {
      * @throws EasyPostException when the request fails.
      */
     public Webhook retrieve(final String id) throws EasyPostException {
-        String endpoint = "webhooks/" + id;
+        String endpoint = "webhooks/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Webhook.class, client);
     }
@@ -82,7 +83,7 @@ public class WebhookService {
      * @throws EasyPostException when the request fails.
      */
     public void delete(final String id) throws EasyPostException {
-        String endpoint = "webhooks/" + id;
+        String endpoint = "webhooks/" + InternalUtilities.encodePathSegment(id);
 
         Requestor.request(RequestMethod.DELETE, endpoint, null, Webhook.class, client);
     }
@@ -108,7 +109,7 @@ public class WebhookService {
      * @throws EasyPostException when the request fails.
      */
     public Webhook update(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "webhooks/" + id;
+        String endpoint = "webhooks/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.PUT, endpoint, params, Webhook.class, client);
     }

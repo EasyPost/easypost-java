@@ -45,7 +45,7 @@ public class ScanformService {
      * @throws EasyPostException when the request fails. when the request fails.
      */
     public ScanForm retrieve(final String id) throws EasyPostException {
-        String endpoint = "scan_forms/" + id;
+        String endpoint = "scan_forms/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, ScanForm.class, client);
     }

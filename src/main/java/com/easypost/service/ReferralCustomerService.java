@@ -8,6 +8,7 @@ import com.easypost.model.ReferralCustomerCollection;
 import com.easypost.model.PaymentMethod;
 import com.easypost.model.PaymentMethodObject;
 import com.easypost.model.ReferralCustomer;
+import com.easypost.utils.InternalUtilities;
 import lombok.SneakyThrows;
 
 import java.util.HashMap;
@@ -58,7 +59,7 @@ public class ReferralCustomerService {
         params.put("email", email);
         wrappedParams.put("user", params);
 
-        String endpoint = "referral_customers/" + userId;
+        String endpoint = "referral_customers/" + InternalUtilities.encodePathSegment(userId);
 
         Requestor.request(RequestMethod.PUT, endpoint, wrappedParams, ReferralCustomer.class,
                 client);

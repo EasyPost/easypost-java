@@ -50,7 +50,7 @@ public class TrackerService {
      * @throws EasyPostException when the request fails.
      */
     public Tracker retrieve(final String id) throws EasyPostException {
-        String endpoint = "trackers/" + id;
+        String endpoint = "trackers/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Tracker.class, client);
     }
@@ -131,7 +131,7 @@ public class TrackerService {
      * @throws EasyPostException when the request fails.
      */
     public void delete(final String id) throws EasyPostException {
-        String endpoint = String.format("trackers/%s", id);
+        String endpoint = String.format("trackers/%s", InternalUtilities.encodePathSegment(id));
 
         Requestor.request(RequestMethod.DELETE, endpoint, null, Tracker.class, client);
     }

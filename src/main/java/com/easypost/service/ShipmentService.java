@@ -60,7 +60,7 @@ public class ShipmentService {
      * @throws EasyPostException when the request fails.
      */
     public Shipment retrieve(final String id) throws EasyPostException {
-        String endpoint = "shipments/" + id;
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Shipment.class, client);
     }
@@ -137,7 +137,7 @@ public class ShipmentService {
      * @throws EasyPostException when the request fails.
      */
     public Shipment newRates(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "shipments/" + id + "/rerate";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/rerate";
 
         return Requestor.request(RequestMethod.POST, endpoint, params, Shipment.class, client);
     }
@@ -162,7 +162,7 @@ public class ShipmentService {
      * @throws EasyPostException when the request fails.
      */
     public List<SmartRate> smartRates(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "shipments/" + id + "/smartrate";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/smartrate";
 
         SmartRateCollection smartRateCollection = Requestor.request(RequestMethod.GET, endpoint, params,
                 SmartRateCollection.class, client);
@@ -228,7 +228,7 @@ public class ShipmentService {
             params.put("end_shipper_id", endShipperId);
         }
 
-        String endpoint = "shipments/" + id + "/buy";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/buy";
 
         return Requestor.request(RequestMethod.POST, endpoint, params, Shipment.class, client);
     }
@@ -253,7 +253,7 @@ public class ShipmentService {
      * @throws EasyPostException when the request fails.
      */
     public Shipment refund(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "shipments/" + id + "/refund";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/refund";
 
         return Requestor.request(RequestMethod.POST, endpoint, params, Shipment.class, client);
     }
@@ -267,7 +267,7 @@ public class ShipmentService {
      * @throws EasyPostException when the request fails.
      */
     public Shipment label(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "shipments/" + id + "/label";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/label";
 
         return Requestor.request(RequestMethod.GET, endpoint, params, Shipment.class, client);
     }
@@ -281,7 +281,7 @@ public class ShipmentService {
      * @throws EasyPostException when the request fails.
      */
     public Shipment insure(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "shipments/" + id + "/insure";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/insure";
 
         return Requestor.request(RequestMethod.POST, endpoint, params, Shipment.class, client);
     }
@@ -366,7 +366,7 @@ public class ShipmentService {
         params.putAll(formOptions);
         wrappedParams.put("form", params);
 
-        String endpoint = "shipments/" + id + "/forms";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/forms";
 
         return Requestor.request(RequestMethod.POST, endpoint, wrappedParams, Shipment.class,
                 client);
@@ -384,7 +384,7 @@ public class ShipmentService {
             throws EasyPostException {
         HashMap<String, Object> params = new HashMap<>();
         params.put("planned_ship_date", plannedShipDate);
-        String endpoint = "shipments/" + id + "/smartrate/delivery_date";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/smartrate/delivery_date";
 
         EstimatedDeliveryDateResponse response = Requestor.request(RequestMethod.GET, endpoint, params,
                 EstimatedDeliveryDateResponse.class, client);
@@ -405,7 +405,7 @@ public class ShipmentService {
             throws EasyPostException {
         HashMap<String, Object> params = new HashMap<>();
         params.put("desired_delivery_date", desiredDeliveryDate);
-        String endpoint = "shipments/" + id + "/smartrate/precision_shipping";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/smartrate/precision_shipping";
 
         RecommendShipDateResponse response = Requestor.request(RequestMethod.GET, endpoint, params,
                 RecommendShipDateResponse.class, client);
@@ -440,7 +440,7 @@ public class ShipmentService {
      */
     public Shipment buyLuma(final String id, final Map<String, Object> params)
             throws EasyPostException {
-        String endpoint = "shipments/" + id + "/luma";
+        String endpoint = "shipments/" + InternalUtilities.encodePathSegment(id) + "/luma";
 
         Shipment response = Requestor.request(RequestMethod.POST, endpoint, params,
                 Shipment.class, client);

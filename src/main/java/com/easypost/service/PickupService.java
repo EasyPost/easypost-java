@@ -96,7 +96,7 @@ public class PickupService {
      * @throws EasyPostException when the request fails.
      */
     public Pickup retrieve(final String id) throws EasyPostException {
-        String endpoint = "pickups/" + id;
+        String endpoint = "pickups/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Pickup.class, client);
     }
@@ -110,7 +110,7 @@ public class PickupService {
      * @throws EasyPostException when the request fails.
      */
     public Pickup buy(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "pickups/" + id + "/buy";
+        String endpoint = "pickups/" + InternalUtilities.encodePathSegment(id) + "/buy";
 
         return Requestor.request(RequestMethod.POST, endpoint, params, Pickup.class, client);
     }
@@ -151,7 +151,7 @@ public class PickupService {
      * @throws EasyPostException when the request fails.
      */
     public Pickup cancel(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "pickups/" + id + "/cancel";
+        String endpoint = "pickups/" + InternalUtilities.encodePathSegment(id) + "/cancel";
 
         return Requestor.request(RequestMethod.POST, endpoint, params, Pickup.class, client);
     }

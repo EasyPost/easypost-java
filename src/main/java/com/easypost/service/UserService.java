@@ -7,6 +7,7 @@ import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Brand;
 import com.easypost.model.ChildUserCollection;
 import com.easypost.model.User;
+import com.easypost.utils.InternalUtilities;
 
 import lombok.SneakyThrows;
 
@@ -34,7 +35,7 @@ public class UserService {
      * @throws EasyPostException when the request fails.
      */
     public User retrieve(final String id) throws EasyPostException {
-        String endpoint = "users/" + id;
+        String endpoint = "users/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, User.class, client);
     }
@@ -79,7 +80,7 @@ public class UserService {
         Map<String, Object> wrappedParams = new HashMap<String, Object>();
         wrappedParams.put("user", params);
 
-        String endpoint = "users/" + id;
+        String endpoint = "users/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.PUT, endpoint, wrappedParams, User.class, client);
     }
@@ -91,7 +92,7 @@ public class UserService {
      * @throws EasyPostException when the request fails.
      */
     public void delete(final String id) throws EasyPostException {
-        String endpoint = "users/" + id;
+        String endpoint = "users/" + InternalUtilities.encodePathSegment(id);
 
         Requestor.request(RequestMethod.DELETE, endpoint, null, User.class, client);
     }
@@ -108,7 +109,7 @@ public class UserService {
         Map<String, Object> wrappedParams = new HashMap<String, Object>();
         wrappedParams.put("brand", params);
 
-        String endpoint = "users/" + id + "/brand";
+        String endpoint = "users/" + InternalUtilities.encodePathSegment(id) + "/brand";
 
         return Requestor.request(RequestMethod.PUT, endpoint, wrappedParams, Brand.class, client);
     }

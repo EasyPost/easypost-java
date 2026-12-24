@@ -35,7 +35,7 @@ public class EventService {
      * @throws EasyPostException when the request fails.
      */
     public Event retrieve(final String id) throws EasyPostException {
-        String endpoint = "events/" + id;
+        String endpoint = "events/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Event.class, client);
     }
@@ -94,7 +94,7 @@ public class EventService {
      * @throws EasyPostException when the request fails.
      */
     public List<Payload> retrieveAllPayloads(final String eventId) throws EasyPostException {
-        String endpoint = "events/" + eventId + "/payloads";
+        String endpoint = "events/" + InternalUtilities.encodePathSegment(eventId) + "/payloads";
 
         PayloadCollection payloads =
                 Requestor.request(RequestMethod.GET, endpoint, null, PayloadCollection.class,
@@ -112,7 +112,8 @@ public class EventService {
      * @throws EasyPostException when the request fails.
      */
     public Payload retrievePayload(final String eventId, final String payloadId) throws EasyPostException {
-        String endpoint = "events/" + eventId + "/payloads/" + payloadId;
+        String endpoint = "events/" + InternalUtilities.encodePathSegment(eventId)
+                + "/payloads/" + InternalUtilities.encodePathSegment(payloadId);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Payload.class,
                 client);

@@ -5,6 +5,7 @@ import com.easypost.http.Requestor;
 import com.easypost.http.Requestor.RequestMethod;
 import com.easypost.model.Order;
 import com.easypost.model.Rate;
+import com.easypost.utils.InternalUtilities;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -45,7 +46,7 @@ public class OrderService {
      * @throws EasyPostException when the request fails.
      */
     public Order retrieve(final String id) throws EasyPostException {
-        String endpoint = "orders/" + id;
+        String endpoint = "orders/" + InternalUtilities.encodePathSegment(id);
 
         return Requestor.request(RequestMethod.GET, endpoint, null, Order.class, client);
     }
@@ -70,7 +71,7 @@ public class OrderService {
      * @throws EasyPostException when the request fails.
      */
     public Order newRates(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "orders/" + id + "/rates";
+        String endpoint = "orders/" + InternalUtilities.encodePathSegment(id) + "/rates";
 
         return Requestor.request(RequestMethod.GET, endpoint, params, Order.class, client);
     }
@@ -84,7 +85,7 @@ public class OrderService {
      * @throws EasyPostException when the request fails.
      */
     public Order buy(final String id, final Map<String, Object> params) throws EasyPostException {
-        String endpoint = "orders/" + id + "/buy";
+        String endpoint = "orders/" + InternalUtilities.encodePathSegment(id) + "/buy";
 
         return Requestor.request(RequestMethod.POST, endpoint, params, Order.class, client);
     }
