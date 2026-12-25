@@ -225,4 +225,64 @@ public final class ErrorTest extends Requestor {
         assertEquals("Bad format 1, Bad format 2, Bad format 3, Bad format 4, Bad format 5",
                 exception.getMessage());
     }
+
+    /**
+     * Test that an error body that is not a JSON object (eg: an HTML page from a proxy) still throws the error for
+     * its status code.
+     */
+    @Test
+    public void testNonJsonErrorBody() {
+        String[] bodies = {
+            "<html><body><h1>503 Service Temporarily Unavailable</h1></body></html>",
+            "upstream connect error",
+            "[]",
+            "null",
+            " ",
+            "{\"error\": null}",
+            "{\"error\": {\"code\": {}}}",
+        };
+
+        for (String body : bodies) {
+            ServiceUnavailableError exception = assertThrows(ServiceUnavailableError.class,
+                    () -> handleAPIError(body, 503));
+
+            assertEquals(503, exception.getStatusCode());
+            assertEquals("NO RESPONSE CODE", exception.getCode());
+            assertEquals(Constants.ErrorMessages.API_DID_NOT_RETURN_ERROR_DETAILS, exception.getMessage());
+        }
+    }
+
+    /**
+     * Test parsing an error that is a string instead of an object.
+     */
+    @Test
+    public void testStringError() {
+        BadRequestError exception = assertThrows(BadRequestError.class,
+                () -> handleAPIError("{\"error\": \"ERROR_MESSAGE_1\"}", 400));
+
+        assertEquals(400, exception.getStatusCode());
+        assertEquals("NO RESPONSE CODE", exception.getCode());
+        assertEquals("ERROR_MESSAGE_1", exception.getMessage());
+    }
+
+    /**
+     * Test that null values inside an error do not hide the rest of its details.
+     */
+    @Test
+    public void testNullErrorDetails() {
+        BadRequestError exception = assertThrows(BadRequestError.class, () -> handleAPIError(
+                "{\"error\": {\"code\": null, \"message\": \"ERROR_MESSAGE_1\", \"errors\": null}}", 400));
+
+        assertEquals(null, exception.getCode());
+        assertEquals("ERROR_MESSAGE_1", exception.getMessage());
+
+        exception = assertThrows(BadRequestError.class, () -> handleAPIError("{\"error\": {\"code\": \"ERROR_CODE\", "
+                + "\"message\": null, \"errors\": [{\"field\": null, \"message\": \"cannot be blank\"}]}}", 400));
+
+        assertEquals("ERROR_CODE", exception.getCode());
+        assertEquals(null, exception.getMessage());
+        FieldError fieldError = (FieldError) exception.getErrors().get(0);
+        assertEquals(null, fieldError.getField());
+        assertEquals("cannot be blank", fieldError.getMessage());
+    }
 }

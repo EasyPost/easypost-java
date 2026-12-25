@@ -1,6 +1,8 @@
 package com.easypost;
 
 import com.easypost.exception.API.HttpError;
+import com.easypost.exception.API.JsonError;
+import com.easypost.exception.API.ServiceUnavailableError;
 import com.easypost.exception.EasyPostException;
 import com.easypost.http.Requestor;
 import com.easypost.model.Address;
@@ -248,5 +250,42 @@ public final class RequestorTest extends Requestor {
 
         assertEquals(TOO_LARGE_MESSAGE, error.getMessage());
         assertTrue(stream.closed);
+    }
+
+    /**
+     * Test that a successful response with a body that is not JSON throws a JsonError.
+     *
+     * @throws EasyPostException when the request fails.
+     * @throws IOException       when the mock cannot be set up.
+     */
+    @Test
+    public void testRequestRejectsNonJsonResponse() throws EasyPostException, IOException {
+        byte[] body = "<html><body>Welcome</body></html>".getBytes(StandardCharsets.UTF_8);
+        HttpsURLConnection connection = mockConnection(new ByteArrayInputStream(body), -1);
+        EasyPost._vcrUrlFunction = url -> connection;
+        EasyPostClient client = new EasyPostClient("fake_api_key");
+
+        assertThrows(JsonError.class, () -> client.address.retrieve("adr_123"));
+    }
+
+    /**
+     * Test that an error response with a body that is not JSON throws the error for its status code.
+     *
+     * @throws EasyPostException when the request fails.
+     * @throws IOException       when the mock cannot be set up.
+     */
+    @Test
+    public void testRequestNonJsonErrorResponse() throws EasyPostException, IOException {
+        byte[] body = "<html><body>Service Unavailable</body></html>".getBytes(StandardCharsets.UTF_8);
+        HttpsURLConnection connection = Mockito.mock(HttpsURLConnection.class);
+        Mockito.when(connection.getResponseCode()).thenReturn(503);
+        Mockito.when(connection.getErrorStream()).thenReturn(new ByteArrayInputStream(body));
+        EasyPost._vcrUrlFunction = url -> connection;
+        EasyPostClient client = new EasyPostClient("fake_api_key");
+
+        ServiceUnavailableError error = assertThrows(ServiceUnavailableError.class,
+                () -> client.address.retrieve("adr_123"));
+
+        assertEquals(503, error.getStatusCode());
     }
 }

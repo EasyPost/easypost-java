@@ -59,20 +59,23 @@ public final class ErrorDeserializer implements JsonDeserializer<APIException> {
         List<Object> errors = new ArrayList<>();
 
         JsonElement errorResponse = jo.get("error");
-        if (errorResponse == null) {
+        if (errorResponse == null || errorResponse.isJsonNull()) {
             message = Constants.ErrorMessages.API_DID_NOT_RETURN_ERROR_DETAILS;
             code = "NO RESPONSE CODE";
             return new APIException(message, code, null);
         }
+        if (errorResponse.isJsonPrimitive()) {
+            return new APIException(errorResponse.getAsString(), "NO RESPONSE CODE", null);
+        }
         JsonObject errorData = errorResponse.getAsJsonObject();
 
         JsonElement codeElement = errorData.get("code");
-        if (codeElement != null) {
+        if (codeElement != null && !codeElement.isJsonNull()) {
             code = codeElement.getAsString();
         }
 
         JsonElement messageElement = errorData.get("message");
-        if (messageElement != null) {
+        if (messageElement != null && !messageElement.isJsonNull()) {
             if (messageElement.isJsonPrimitive()) {
                 message = messageElement.getAsString();
             } else if (messageElement.isJsonObject() || messageElement.isJsonArray()) {
@@ -85,7 +88,7 @@ public final class ErrorDeserializer implements JsonDeserializer<APIException> {
         }
 
         JsonElement errorsAsJson = errorData.get("errors");
-        if (errorsAsJson != null) {
+        if (errorsAsJson != null && !errorsAsJson.isJsonNull()) {
             JsonArray errorsAsArray = errorsAsJson.getAsJsonArray();
             for (JsonElement errorAsJson : errorsAsArray) {
                 if (errorAsJson.isJsonObject()) {
@@ -93,12 +96,12 @@ public final class ErrorDeserializer implements JsonDeserializer<APIException> {
                     FieldError fieldError = new FieldError();
 
                     JsonElement field = errorAsJsonObject.get("field");
-                    if (field != null) {
+                    if (field != null && !field.isJsonNull()) {
                         fieldError.setField(field.getAsString());
                     }
 
                     JsonElement fieldMessage = errorAsJsonObject.get("message");
-                    if (fieldMessage != null) {
+                    if (fieldMessage != null && !fieldMessage.isJsonNull()) {
                         fieldError.setMessage(fieldMessage.getAsString());
                     }
 
