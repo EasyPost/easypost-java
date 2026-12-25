@@ -27,6 +27,7 @@ import com.easypost.model.EasyPostResource;
 import com.easypost.service.EasyPostClient;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import lombok.Generated;
 
 import javax.net.ssl.HttpsURLConnection;
@@ -475,7 +476,8 @@ public abstract class Requestor {
      * @return A clazz-type object.
      * @throws HttpError               when the HTTP connection cannot be made.
      * @throws EncodingError           when the request query cannot be encoded.
-     * @throws JsonError               when the request body cannot be encoded.
+     * @throws JsonError               when the request body cannot be encoded or the
+     *                                 response body cannot be parsed.
      * @throws RedirectError           when the request is redirected.
      * @throws UnauthorizedError       when the request is unauthorized.
      * @throws ForbiddenError          when the request is forbidden.
@@ -519,7 +521,8 @@ public abstract class Requestor {
      * @return A clazz-type object.
      * @throws HttpError               when the HTTP connection cannot be made.
      * @throws EncodingError           when the request query cannot be encoded.
-     * @throws JsonError               when the request body cannot be encoded.
+     * @throws JsonError               when the request body cannot be encoded or the
+     *                                 response body cannot be parsed.
      * @throws RedirectError           when the request is redirected.
      * @throws UnauthorizedError       when the request is unauthorized.
      * @throws ForbiddenError          when the request is forbidden.
@@ -583,7 +586,8 @@ public abstract class Requestor {
      * @param client The EasyPostClient object.
      * @return A clazz-type object.
      * @throws EncodingError           when the request query cannot be encoded.
-     * @throws JsonError               when the request body cannot be encoded.
+     * @throws JsonError               when the request body cannot be encoded or the
+     *                                 response body cannot be parsed.
      * @throws RedirectError           when the request is redirected.
      * @throws UnauthorizedError       when the request is unauthorized.
      * @throws ForbiddenError          when the request is forbidden.
@@ -673,7 +677,12 @@ public abstract class Requestor {
             handleAPIError(rBody, rCode);
         }
 
-        return Constants.Http.GSON.fromJson(rBody, clazz);
+        try {
+            return Constants.Http.GSON.fromJson(rBody, clazz);
+        } catch (JsonParseException e) {
+            throw new JsonError(String.format("Unable to parse the API response. Please email %s for assistance.",
+                    Constants.EASYPOST_SUPPORT_EMAIL), e);
+        }
     }
 
     /**
@@ -708,7 +717,17 @@ public abstract class Requestor {
         if (rBody == null || rBody.length() == 0) {
             rBody = "{}";
         }
-        APIException error = Constants.Http.GSON.fromJson(rBody, APIException.class);
+        APIException error;
+        try {
+            error = Constants.Http.GSON.fromJson(rBody, APIException.class);
+        } catch (JsonParseException | UnsupportedOperationException e) {
+            // Not an API error (eg: an HTML page from a proxy), the status code still determines what to throw
+            error = null;
+        }
+        if (error == null) {
+            error = new APIException(Constants.ErrorMessages.API_DID_NOT_RETURN_ERROR_DETAILS, "NO RESPONSE CODE",
+                    null);
+        }
         String errorMessage = error.getMessage();
         String errorCode = error.getCode();
         List<Object> errors = error.getErrors();

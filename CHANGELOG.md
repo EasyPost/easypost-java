@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Next Release
+
+- Fixes error responses that are not JSON (eg: an HTML page from a proxy), or whose `error` is a string or has `null` values, throwing an unchecked Gson exception; they now throw the `APIException` for their HTTP status code
+- Fixes successful responses that are not valid JSON throwing an unchecked `JsonSyntaxException`; they now throw a `JsonError`
+
 ## v8.11.1 (2026-11-30)
 
 - Fixes `claim.getNextPage` sending the `status` filter as `type` and dropping `status`
